@@ -1,0 +1,11 @@
+name: resume_classifier
+conda_env: conda.yaml
+
+entry_points:
+  main:
+    parameters:
+      n_estimators: {type: int, default: 150}
+      max_depth: {type: int, default: 10}
+      class_weight: {type: string, default: "balanced"}
+      dataset : {type: string, default: "resume_clean.csv"}
+    command: "python modelling.py {n_estimators} {max_depth} {class_weight} {dataset}"
